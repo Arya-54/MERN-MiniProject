@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Avenir Next", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  color: #e2e8f0;
+  background: #08111f;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  @apply min-w-0 bg-slate-950 text-slate-100 antialiased;
+  background-image: radial-gradient(circle at 90% -10%, rgba(20, 184, 166, 0.16), transparent 28rem), radial-gradient(circle at 0% 42%, rgba(59, 130, 246, 0.08), transparent 24rem), linear-gradient(135deg, #08111f 0%, #0b1322 52%, #09111e 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  opacity: 0.25;
+  background-image: linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 70%);
+}
+
+.app-shell aside {
+  backdrop-filter: blur(18px);
+}
+
+.app-shell main {
+  min-width: 0;
+}
+
+button, a, input, select, textarea {
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #64748b;
+}
+
+select option {
+  background: #0f1b2d;
+  color: #e2e8f0;
+}
+
+table th {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+table tbody tr {
+  transition: background-color 160ms ease;
+}
+
+table tbody tr:hover {
+  background: rgba(30, 41, 59, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
